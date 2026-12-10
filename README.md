@@ -4,8 +4,8 @@
 외부 프레임워크 없이 **순수 HTML / CSS / JavaScript**만으로 만들었고,
 "사용자 이벤트 → 상태 변경 → 화면 변화" 흐름을 직접 구현하는 것을 목표로 했습니다.
 
-- **배포 URL**: https://jyk901.github.io/portfolio/
-- **저장소**: https://github.com/jyk901/portfolio
+- **배포 URL**: https://jyk901.github.io/codyssey-homepage-mission/
+- **저장소**: https://github.com/jyk901/codyssey-homepage-mission
 
 ## 스크린샷
 
@@ -80,7 +80,7 @@
 ## 폴더 구조
 
 ```
-portfolio/
+codyssey-homepage-mission/
 ├── index.html          # 메인 페이지
 ├── css/style.css       # 스타일시트
 ├── js/main.js          # 동작 (상태 + 이벤트 + 렌더링)
@@ -93,7 +93,7 @@ portfolio/
 
 1. 저장소를 내려받습니다.
    ```bash
-   git clone https://github.com/jyk901/portfolio.git
+   git clone https://github.com/jyk901/codyssey-homepage-mission.git
    ```
 2. VS Code에서 폴더를 열고 `index.html`을 **Live Server**로 실행합니다.
 
