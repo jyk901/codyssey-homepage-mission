@@ -7,7 +7,9 @@ const CONFIG = {
   navScrollThreshold: 60, // 이 값(px) 이상 스크롤하면 네비게이션 배경 변경
   scrollTopThreshold: 300, // 이 값(px) 이상 스크롤하면 맨 위로 버튼 표시
   revealThreshold: 0.2, // 섹션이 20% 보이면 등장 애니메이션 실행
-  typingSpeed: 70, // 타이핑 효과: 글자당 ms
+  typingSpeed: 90, // 타이핑 효과: 글자당 ms
+  typingStartDelay: 600, // 첫 화면이 떠오른 뒤 타이핑을 시작하기까지 기다리는 시간(ms)
+  typingLineGap: 300, // 한 줄을 다 치고 다음 줄로 넘어가기 전 쉬는 시간(ms)
   themeStorageKey: "theme",
 };
 
@@ -44,7 +46,7 @@ const themeToggle = document.querySelector(".theme-toggle");
 const themeIcon = themeToggle.querySelector("i");
 const greetBtn = document.querySelector(".greet-btn");
 const greetCount = document.querySelector(".greet-count");
-const typingEl = document.querySelector(".typing");
+const typingEls = document.querySelectorAll(".typing");
 const scrollTopBtn = document.querySelector(".scroll-top");
 const revealEls = document.querySelectorAll(".reveal");
 const filtersEl = document.querySelector(".filters");
@@ -194,23 +196,48 @@ revealEls.forEach((el) => revealObserver.observe(el));
 
 /* =========================================================
    (보너스) 타이핑 효과
+   - 제목 → 소개 문구 순서로 한 글자씩 친다.
+   - Promise + async/await로 "한 줄이 끝나야 다음 줄 시작"을 표현한다.
+   - JS가 꺼져 있으면 HTML에 적힌 완성 문장이 그대로 보인다.
    ========================================================= */
-const startTyping = () => {
-  const { text } = typingEl.dataset;
-  if (!text || prefersReducedMotion()) return;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  let index = 0;
-  typingEl.textContent = "";
-  typingEl.classList.add("is-typing");
+const typeText = (el) =>
+  new Promise((resolve) => {
+    const { text } = el.dataset;
+    let index = 0;
+    el.classList.add("is-typing");
 
-  const timer = setInterval(() => {
-    index += 1;
-    typingEl.textContent = text.slice(0, index);
-    if (index >= text.length) {
-      clearInterval(timer);
-      typingEl.classList.remove("is-typing");
-    }
-  }, CONFIG.typingSpeed);
+    const timer = setInterval(() => {
+      index += 1;
+      el.textContent = text.slice(0, index);
+
+      if (index >= text.length) {
+        clearInterval(timer);
+        el.classList.remove("is-typing");
+        resolve();
+      }
+    }, CONFIG.typingSpeed);
+  });
+
+const startTyping = async () => {
+  const lines = [...typingEls].filter((el) => el.dataset.text);
+  if (lines.length === 0) return;
+
+  // 모든 줄을 비워 두고 시작한다 (min-height 덕분에 레이아웃은 유지)
+  lines.forEach((el) => {
+    el.textContent = "";
+  });
+
+  await wait(CONFIG.typingStartDelay);
+
+  for (const el of lines) {
+    await typeText(el);
+    await wait(CONFIG.typingLineGap);
+  }
+
+  // 마지막 줄 끝에 커서를 남겨 깜빡이게 한다
+  lines.at(-1).classList.add("is-done");
 };
 
 /* =========================================================

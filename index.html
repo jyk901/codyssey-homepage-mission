@@ -45,9 +45,14 @@
     <!-- Hero -->
     <section id="hero" class="hero">
       <div class="hero__avatar" aria-hidden="true">J</div>
-      <h1 class="hero__title">안녕하세요. 정영기입니다.</h1>
+      <!-- 타이핑 효과: 화면에는 한 글자씩(aria-hidden), 화면낭독기에는 완성된 문장(sr-only)을 제공 -->
+      <h1 class="hero__title">
+        <span class="sr-only">안녕하세요. 정영기입니다.</span>
+        <span class="typing" data-text="안녕하세요. 정영기입니다." aria-hidden="true">안녕하세요. 정영기입니다.</span>
+      </h1>
       <p class="hero__desc">
-        <span class="typing" data-text="인문학을 연구하고 새로운 기술을 배우고 있습니다.">인문학을 연구하고 새로운 기술을 배우고 있습니다.</span>
+        <span class="sr-only">인문학을 연구하고 새로운 기술을 배우고 있습니다.</span>
+        <span class="typing" data-text="인문학을 연구하고 새로운 기술을 배우고 있습니다." aria-hidden="true">인문학을 연구하고 새로운 기술을 배우고 있습니다.</span>
       </p>
       <button type="button" class="btn btn--dark greet-btn">반갑습니다!</button>
       <p class="hero__count" aria-live="polite">인사 횟수: <strong class="greet-count">0</strong>회</p>
@@ -61,7 +66,7 @@
     <section id="about" class="section reveal">
       <div class="container">
         <h2 class="section__title">About Me</h2>
-        <div class="about">
+        <div class="about stagger">
           <img src="images/profile.svg" alt="정영기 프로필 이미지: 남색 원 안의 이니셜 J" class="about__img" width="200" height="200">
           <div class="about__text">
             <p>
@@ -82,7 +87,7 @@
     <section id="skills" class="section reveal">
       <div class="container">
         <h2 class="section__title">Skills</h2>
-        <ul class="skills">
+        <ul class="skills stagger">
           <li class="skill-card"><i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML5</span></li>
           <li class="skill-card"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></li>
           <li class="skill-card"><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
