@@ -462,6 +462,7 @@ img {
   width: 160px;
   height: 160px;
   border-radius: 50%;
+  object-fit: cover; /* 정사각형이 아닌 사진도 찌그러지지 않고 원 안을 채운다 */
   box-shadow: var(--shadow-card);
 }
 
